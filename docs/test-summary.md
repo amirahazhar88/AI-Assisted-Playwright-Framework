@@ -5,7 +5,7 @@
 | **Status** | v0.1 |
 | **Author** | Amirah Azhar |
 | **Date** | 2026-11-19 |
-| **Application** | newsclip (`newsclip/`) |
+| **Application** | newsclip (`app/`) |
 | **Plan** | [test-plan.md](test-plan.md) |
 | **Test cases** | [test-cases.md](test-cases.md) |
 
@@ -17,9 +17,9 @@
 
 | Level | Tool | Location | Size |
 |---|---|---|---|
-| UI end-to-end | Playwright (TypeScript), Chromium | `ui-tests/` | 46 tests |
-| API | pytest + requests | `api-tests/` | 89 tests |
-| Database | SQL checks run through Docker | `sql/` | 11 checks |
+| UI end-to-end | Playwright (TypeScript), Chromium | `tests/ui/` | 46 tests |
+| API | pytest + requests | `tests/api/` | 89 tests |
+| Database | SQL checks run through Docker | `tests/sql/` | 11 checks |
 
 Reporting: one combined **Allure** report (`scripts/report.sh`, published from CI). CI: GitHub Actions starts the API, MySQL and frontend, then runs the SQL checks, the API tests and the UI tests.
 
@@ -83,6 +83,6 @@ Totals: 0 Critical, 5 High, 3 Medium, 1 Low.
 ```sh
 # start the stack (see README), then:
 scripts/report.sh --open        # API + UI suites and the Allure report
-sql/run_checks.sh               # database checks
+tests/sql/run_checks.sh               # database checks
 python3 scripts/gen_test_cases.py   # regenerate docs/test-cases.md
 ```

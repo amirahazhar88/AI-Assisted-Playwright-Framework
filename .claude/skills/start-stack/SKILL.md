@@ -5,12 +5,12 @@ description: Start (or repair) the local newsclip test stack - Docker Desktop, t
 
 # Start the newsclip stack
 
-The UI tests (`ui-tests/`) and API tests (`api-tests/`) need two things running locally:
+The UI tests (`tests/ui/`) and API tests (`tests/api/`) need two things running locally:
 
 | Part | URL | How it runs |
 |---|---|---|
-| API + MySQL | `http://localhost:3100/api` | Docker Compose in `newsclip/api` |
-| Frontend | `http://localhost:8080` | Vite dev server in `newsclip/web` |
+| API + MySQL | `http://localhost:3100/api` | Docker Compose in `app/api` |
+| Frontend | `http://localhost:8080` | Vite dev server in `app/web` |
 
 Check what is already up first. Starting things that are running wastes time and can hide the real problem.
 
@@ -18,8 +18,8 @@ Check what is already up first. Starting things that are running wastes time and
 
 1. **Probe** both URLs: `curl -s -o /dev/null -w "%{http_code}" localhost:3100/api/health-check` and `localhost:8080`. If both return 200, report that and stop.
 2. **Docker.** If `docker info` fails, run `open -a Docker` and poll `docker info` (up to about 90 s). Containers are stopped after a Docker restart, which is the usual reason the API is down.
-3. **API.** `cd newsclip/api && docker compose up -d`. Add `--build` only if the code changed. The compose file has a MySQL healthcheck, so the migration waits for the database; just poll `/api/health-check` until 200 (up to about 2 min).
-4. **Frontend.** Make sure `newsclip/web/.env.local` exists (copy `.env.example`; it sets `VITE_API_URL=http://localhost:3100/api`), and run `npm install` if `node_modules` is missing. Then start it in the background: `nohup npm run serve > /tmp/vite-newsclip.log 2>&1 &`.
+3. **API.** `cd app/api && docker compose up -d`. Add `--build` only if the code changed. The compose file has a MySQL healthcheck, so the migration waits for the database; just poll `/api/health-check` until 200 (up to about 2 min).
+4. **Frontend.** Make sure `app/web/.env.local` exists (copy `.env.example`; it sets `VITE_API_URL=http://localhost:3100/api`), and run `npm install` if `node_modules` is missing. Then start it in the background: `nohup npm run serve > /tmp/vite-newsclip.log 2>&1 &`.
 5. **Verify** `localhost:8080` returns 200 **and** the log says port 8080 (see the port trap below). Report both URLs and anything you had to fix.
 
 ## Traps seen in this project

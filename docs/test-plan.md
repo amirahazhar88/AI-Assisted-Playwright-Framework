@@ -5,7 +5,7 @@
 | **Status** | Draft v0.1 |
 | **Author** | Amirah Azhar |
 | **Date** | 2026-11-03 |
-| **Application** | newsclip (RealWorld/Conduit clone), `newsclip/` |
+| **Application** | newsclip (RealWorld/Conduit clone), `app/` |
 
 ## 1. Purpose
 
@@ -17,8 +17,8 @@ Define what will be tested in newsclip, how, with what tools, and when testing i
 Vue 3 SPA (Vite, :8080)  ──fetch + Bearer JWT──►  Express API (:3100/api)  ──►  MySQL 8 (knex)
 ```
 
-- **Frontend:** Vue 3, Pinia, vue-router (`newsclip/web`)
-- **API:** Node/Express in TypeScript, split into `article`, `user` and `app` services (`newsclip/api`)
+- **Frontend:** Vue 3, Pinia, vue-router (`app/web`)
+- **API:** Node/Express in TypeScript, split into `article`, `user` and `app` services (`app/api`)
 - **Run locally:** Docker Compose for API and DB; `npm run serve` for the frontend (see README)
 
 ## 3. Scope
@@ -50,9 +50,9 @@ Tests follow a pyramid: most coverage at the API level, fewer UI end-to-end test
 
 | Level | Tool | Location | Focus |
 |---|---|---|---|
-| API | pytest + requests; Postman/Newman | `api-tests/` | Every endpoint: happy path, validation (422), auth (401/403), not found (404), conflicts (409). Authorization between users. Pagination and filters. |
-| UI E2E | Playwright (Chromium only for now) | `ui-tests/` | Critical user journeys. Page Object Model. State set up through the API where possible. |
-| Data | SQL | `sql/` | Orphaned rows, duplicate slug/email/username, favorite counts vs. favorites table, cascade deletes. |
+| API | pytest + requests; Postman/Newman | `tests/api/` | Every endpoint: happy path, validation (422), auth (401/403), not found (404), conflicts (409). Authorization between users. Pagination and filters. |
+| UI E2E | Playwright (Chromium only for now) | `tests/ui/` | Critical user journeys. Page Object Model. State set up through the API where possible. |
+| Data | SQL | `tests/sql/` | Orphaned rows, duplicate slug/email/username, favorite counts vs. favorites table, cascade deletes. |
 
 ### Test design techniques
 
@@ -125,7 +125,7 @@ Status: ✅ done, 🟡 partial, ⬜ not started. Priority: P1 critical, P2 impor
 | F16 | Profile pages | P3 | ✅ | 🟡 author articles, favorites, follow button, bio | n/a | 🟡 |
 | F17 | Markdown rendering / XSS sanitisation | P1 | n/a | 🟡 article body only (not titles/comments) | n/a | 🟡 |
 
-The API column is covered by `api-tests/` (pytest). Known defects are encoded as strict `xfail` tests that point at a file in `docs/bugs/`.
+The API column is covered by `tests/api/` (pytest). Known defects are encoded as strict `xfail` tests that point at a file in `docs/bugs/`.
 
 ## 9. Deliverables
 
@@ -134,9 +134,9 @@ The API column is covered by `api-tests/` (pytest). Known defects are encoded as
 | Test plan (this document) | `docs/test-plan.md` |
 | Test cases | `docs/test-cases.md` |
 | Bug reports | `docs/bugs/` |
-| Playwright suite | `ui-tests/` |
-| API tests | `api-tests/` |
-| SQL checks | `sql/` |
+| Playwright suite | `tests/ui/` |
+| API tests | `tests/api/` |
+| SQL checks | `tests/sql/` |
 | CI pipeline | `.github/workflows/` |
 | Test summary report | `docs/test-summary.md` |
 | Allure report (API + UI) | `scripts/report.sh`, CI artifact `allure-report`, GitHub Pages |

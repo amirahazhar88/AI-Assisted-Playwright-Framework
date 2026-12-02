@@ -159,7 +159,7 @@ class TestTags:
 
 class TestSoftDeleteIsHiddenByTheApi:
     """The database keeps child rows (tags, comments, favorites) as 'active' after an article is
-    soft-deleted; the API must still hide everything that belonged to it. See sql/ for the table view."""
+    soft-deleted; the API must still hide everything that belonged to it. See tests/sql/ for the table view."""
 
     def test_the_tags_of_a_deleted_article_leave_the_tag_list(self, api, user, make_article):
         tag = f"t{uuid.uuid4().hex[:8]}"

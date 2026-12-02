@@ -10,15 +10,15 @@ rm -rf allure-results allure-report
 status=0
 
 echo "== API tests (pytest) =="
-(cd api-tests && .venv/bin/python -m pytest -q) || status=1
+(cd tests/api && .venv/bin/python -m pytest -q) || status=1
 
 echo "== UI tests (Playwright) =="
-(cd ui-tests && npx playwright test) || status=1
+(cd tests/ui && npx playwright test) || status=1
 
 echo "== Allure report =="
-ui-tests/node_modules/.bin/allure generate allure-results/api allure-results/ui --config allurerc.mjs --clean || status=1
+tests/ui/node_modules/.bin/allure generate allure-results/api allure-results/ui --config allurerc.mjs --clean || status=1
 
 echo
 echo "Report: $root/allure-report/index.html"
-[ "${1:-}" = "--open" ] && ui-tests/node_modules/.bin/allure open allure-report --config allurerc.mjs
+[ "${1:-}" = "--open" ] && tests/ui/node_modules/.bin/allure open allure-report --config allurerc.mjs
 exit $status

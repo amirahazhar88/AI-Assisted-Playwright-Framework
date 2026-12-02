@@ -1,9 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Load BASE_URL / API_URL etc. from the repo-root .env (see ../.env.example).
+// Load BASE_URL / API_URL etc. from the repo-root .env (see ../../.env.example).
 import dotenv from 'dotenv';
 import path from 'path';
-dotenv.config({ path: path.resolve(__dirname, '../.env'), quiet: true });
+dotenv.config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -21,8 +21,8 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['html', { open: 'never' }],
-    // Raw results for the combined Allure report (see ../scripts/report.sh).
-    ['allure-playwright', { resultsDir: '../allure-results/ui' }],
+    // Raw results for the combined Allure report (see ../../scripts/report.sh).
+    ['allure-playwright', { resultsDir: '../../allure-results/ui' }],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
