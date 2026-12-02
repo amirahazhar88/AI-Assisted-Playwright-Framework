@@ -2,11 +2,11 @@
 
 > **Generated** by `python3 scripts/gen_test_cases.py` from the real tests. Do not edit by hand; change the tests and regenerate.
 
-Generated on 2026-11-19: **135 automated test cases** (46 UI, 89 API), of which **14** cover a known defect and are expected to fail until it is fixed. SQL checks are listed in [`sql/README.md`](../sql/README.md).
+Generated on 2026-11-19: **135 automated test cases** (46 UI, 89 API), of which **14** cover a known defect and are expected to fail until it is fixed. SQL checks are listed in [`tests/sql/README.md`](../tests/sql/README.md).
 
 How to read it: *Covers* uses the feature IDs (F1 to F17) of the [coverage matrix](test-plan.md). *Known defect* links to the bug report; those tests are written to fail until the bug is fixed (`test.fail()` in Playwright, `xfail(strict=True)` in pytest).
 
-## UI tests (Playwright, `ui-tests/tests/`)
+## UI tests (Playwright, `tests/ui/tests/`)
 
 ### `article.spec.ts`
 Covers: F6 Create, F7 Edit, F8 Delete
@@ -114,7 +114,7 @@ Covers: F17 Markdown and XSS
 |---|---|---|---|---|
 | UI-046 | Markdown rendering is sanitised (XSS) | script, event handlers and javascript: links in the body are neutralised |  |  |
 
-## API tests (pytest, `api-tests/tests/`)
+## API tests (pytest, `tests/api/tests/`)
 
 ### `test_articles.py`
 Covers: F6-F10 Articles, feeds and filters, F15 Tags

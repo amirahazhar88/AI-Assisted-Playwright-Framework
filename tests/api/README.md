@@ -1,6 +1,6 @@
-# api-tests
+# API tests
 
-pytest + requests tests for the newsclip REST API (`newsclip/api`, default `http://localhost:3100/api`).
+pytest + requests tests for the newsclip REST API (`app/api`, default `http://localhost:3100/api`).
 
 ```sh
 python3 -m venv .venv
@@ -10,7 +10,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests/test_articles.py -k filter
 ```
 
-`API_URL` comes from the repo-root `.env` (see `../.env.example`) and defaults to `http://localhost:3100/api`.
+`API_URL` comes from the repo-root `.env` (see `../../.env.example`) and defaults to `http://localhost:3100/api`.
 
 ## Layout
 
@@ -27,7 +27,7 @@ python3 -m venv .venv
 
 A test for a known bug is marked `@pytest.mark.xfail(strict=True, reason="BUG-nnn: ...")`.
 The run stays green while the bug is open. When the bug is fixed the test **fails on purpose** ("XPASS(strict)"),
-which is the signal to remove the `xfail` and close the report in `../docs/bugs/`.
+which is the signal to remove the `xfail` and close the report in `../../docs/bugs/`.
 
 ```sh
 .venv/bin/python -m pytest -rx     # list the expected failures with their reasons

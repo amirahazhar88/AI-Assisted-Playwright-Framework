@@ -11,8 +11,8 @@ from dotenv import load_dotenv
 
 from client import Api
 
-# Same repo-root .env the Playwright tests use (see ../.env.example).
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+# Same repo-root .env the Playwright tests use (see ../../.env.example).
+load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
 
 API_URL = os.getenv("API_URL", "http://localhost:3100/api")
 PASSWORD = "Passw0rd!123"

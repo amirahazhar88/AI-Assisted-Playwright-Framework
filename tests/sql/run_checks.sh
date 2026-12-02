@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Runs every sql/checks/*.sql against the newsclip MySQL container.
+# Runs every tests/sql/checks/*.sql against the newsclip MySQL container.
 # A check is a SELECT that returns the *offending* rows: no rows = pass.
 # "-- known: BUG-nnn" marks a defect we expect to find (XFAIL). If such a check
 # starts passing, that is reported as XPASS and fails the run, so the marker gets removed.
 #
-# Usage: sql/run_checks.sh            (needs the Docker stack up)
+# Usage: tests/sql/run_checks.sh            (needs the Docker stack up)
 set -u
 
 CONTAINER="${MYSQL_CONTAINER:-newsclip-mysql}"
 DB_USER="${MYSQL_USER:-conduit}"
 DB_NAME="${MYSQL_DATABASE:-conduit-local}"
-# Public dev defaults from newsclip/api/docker-compose.yml (local test stack only).
+# Public dev defaults from app/api/docker-compose.yml (local test stack only).
 DB_PASSWORD="${MYSQL_PASSWORD:-how-do-you-turn-this-on-twice}"
 
 dir="$(cd "$(dirname "$0")" && pwd)/checks"

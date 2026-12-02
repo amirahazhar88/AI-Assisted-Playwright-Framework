@@ -10,39 +10,45 @@ Test automation playwright framework project: UI (Playwright), API (pytest) and 
 - Allure test report
 
 ## Application under test
-**newsclip**, a news/blogging app (articles, comments, favorites, follows, tags). It lives in this repo under [`newsclip/`](newsclip), adapted from the MIT-licensed [RealWorld](https://github.com/gothinkster/realworld) example apps:
+**newsclip**, a news/blogging app (articles, comments, favorites, follows, tags). It lives in this repo under [`app/`](app), adapted from the MIT-licensed [RealWorld](https://github.com/gothinkster/realworld) example apps:
 
 | Part | Folder | Stack | Local URL |
 |------|--------|-------|-----------|
-| Frontend | [`newsclip/web`](newsclip/web) | Vue 3, Pinia, Vite | http://localhost:8080 |
-| API | [`newsclip/api`](newsclip/api) | Node/Express, MySQL, Docker Compose | http://localhost:3100/api |
+| Frontend | [`app/web`](app/web) | Vue 3, Pinia, Vite | http://localhost:8080 |
+| API | [`app/api`](app/api) | Node/Express, MySQL, Docker Compose | http://localhost:3100/api |
 
 ## Project structure
-- `docs/` test plan, test cases, bug reports
-- `ui-tests/` Playwright tests
-- `api-tests/` pytest + requests
-- `sql/` data integrity queries
+```
+app/            newsclip, the application under test (api/ and web/), not modified
+tests/
+  api/          pytest + requests
+  ui/           Playwright (TypeScript)
+  sql/          data integrity queries
+docs/           test plan, test cases, bug reports
+scripts/        report and test-case generators
+.github/        CI workflow
+```
 
 ## How to run
 1. **API** (needs Docker):
    ```sh
-   cd newsclip/api && docker compose up -d --build
+   cd app/api && docker compose up -d --build
    ```
 2. **Frontend:**
    ```sh
-   cd newsclip/web
+   cd app/web
    cp .env.example .env.local   # points the app at http://localhost:3100/api
    npm install && npm run serve
    ```
 3. **API tests** (pytest):
    ```sh
-   cd api-tests
+   cd tests/api
    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
    .venv/bin/python -m pytest
    ```
 4. **UI tests** (Playwright):
    ```sh
-   cd ui-tests
+   cd tests/ui
    npm ci && npx playwright install chromium
    npm test                                  # Chromium (the only configured browser)
    BASE_URL=http://localhost:8080 npm test
@@ -50,7 +56,7 @@ Test automation playwright framework project: UI (Playwright), API (pytest) and 
    ```
 5. **SQL checks** (needs the Docker stack):
    ```sh
-   sql/run_checks.sh
+   tests/sql/run_checks.sh
    ```
 
 ## Test report

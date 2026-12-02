@@ -2,7 +2,7 @@
 """Generates docs/test-cases.md from the real tests, so the document cannot drift from the code.
 
 Usage:  python3 scripts/gen_test_cases.py
-Needs:  ui-tests/node_modules (Playwright) and api-tests/.venv (pytest).
+Needs:  tests/ui/node_modules (Playwright) and tests/api/.venv (pytest).
 """
 import json
 import re
@@ -45,7 +45,7 @@ def bug_links(text: str) -> str:
 def ui_tests():
     out = subprocess.run(
         ["npx", "playwright", "test", "--list", "--reporter=json"],
-        cwd=ROOT / "ui-tests", capture_output=True, text=True, check=True,
+        cwd=ROOT / "tests" / "ui", capture_output=True, text=True, check=True,
     ).stdout
     rows = []
 
@@ -64,7 +64,7 @@ def ui_tests():
     result = {}
     for file, items in by_file.items():
         items.sort(key=lambda i: i[0])
-        source = (ROOT / "ui-tests" / "tests" / file).read_text().splitlines()
+        source = (ROOT / "tests" / "ui" / "tests" / file).read_text().splitlines()
         fails = [(n + 1, bug_links(line)) for n, line in enumerate(source) if "test.fail(true" in line]
         lines = [i[0] for i in items]
         entries = []
@@ -98,8 +98,8 @@ pytest.main(["--collect-only", "-q", "-p", "no:cacheprovider", "-o", "addopts="]
 
 def api_tests():
     proc = subprocess.run(
-        [str(ROOT / "api-tests" / ".venv" / "bin" / "python"), "-c", COLLECTOR],
-        cwd=ROOT / "api-tests", capture_output=True, text=True, check=True,
+        [str(ROOT / "tests" / "api" / ".venv" / "bin" / "python"), "-c", COLLECTOR],
+        cwd=ROOT / "tests" / "api", capture_output=True, text=True, check=True,
     )
     data = json.loads(proc.stdout.split("@@JSON@@")[1].split("@@END@@")[0])
     result = {}
@@ -132,13 +132,13 @@ def main():
         "",
         f"Generated on {date.today().isoformat()}: **{ui_total + api_total} automated test cases** "
         f"({ui_total} UI, {api_total} API), of which **{known}** cover a known defect and are expected to fail until it is fixed. "
-        "SQL checks are listed in [`sql/README.md`](../sql/README.md).",
+        "SQL checks are listed in [`tests/sql/README.md`](../tests/sql/README.md).",
         "",
         "How to read it: *Covers* uses the feature IDs (F1 to F17) of the [coverage matrix](test-plan.md). "
         "*Known defect* links to the bug report; those tests are written to fail until the bug is fixed "
         "(`test.fail()` in Playwright, `xfail(strict=True)` in pytest).",
         "",
-        "## UI tests (Playwright, `ui-tests/tests/`)",
+        "## UI tests (Playwright, `tests/ui/tests/`)",
     ]
     n = 0
     for file in sorted(ui):
@@ -147,7 +147,7 @@ def main():
         for group, title, tags, bugs in ui[file]:
             n += 1
             lines.append(f"| UI-{n:03d} | {esc(group)} | {esc(title)} | {tags} | {bugs} |")
-    lines += ["", "## API tests (pytest, `api-tests/tests/`)"]
+    lines += ["", "## API tests (pytest, `tests/api/tests/`)"]
     n = 0
     for file in sorted(api):
         lines += ["", f"### `{file}`", f"Covers: {API_COVERS.get(file, '')}", "",

@@ -1,8 +1,8 @@
 # UI automation framework: 8-step build guide
 
-A reference for how the Playwright framework in `ui-tests/` is built, step by step. Each step builds on the one before it.
+A reference for how the Playwright framework in `tests/ui/` is built, step by step. Each step builds on the one before it.
 
-**Stack:** Playwright + TypeScript, testing **newsclip** (`newsclip/`).
+**Stack:** Playwright + TypeScript, testing **newsclip** (`app/`).
 **Related:** [test-plan.md](test-plan.md) says *what* to test. This guide says *how the framework is built*.
 
 ## Status
@@ -26,7 +26,7 @@ A reference for how the Playwright framework in `ui-tests/` is built, step by st
 
 **What we did**
 - Run the API (Node + MySQL) with Docker Compose on `:3100` and the Vue frontend on `:8080`.
-- Point the frontend at the local API with `VITE_API_URL` in `newsclip/web/.env.local`.
+- Point the frontend at the local API with `VITE_API_URL` in `app/web/.env.local`.
 - Document the start-up steps in the README.
 
 **Why:** A shared public API can be down, slow, or full of other people's data. Flaky target means flaky tests, and you can't tell a bug from bad luck.
@@ -39,7 +39,7 @@ A reference for how the Playwright framework in `ui-tests/` is built, step by st
 
 **Goal:** One place that knows *how to find and use* each page.
 
-**Files:** `ui-tests/pages/LoginPage.ts`, `RegisterPage.ts`, `NavBar.ts`
+**Files:** `tests/ui/pages/LoginPage.ts`, `RegisterPage.ts`, `NavBar.ts`
 
 **Rules**
 - A page object holds **locators**, **actions** (`login()`, `register()`), and **navigation** (`goto()`).
@@ -56,7 +56,7 @@ A reference for how the Playwright framework in `ui-tests/` is built, step by st
 
 **Goal:** Tests *ask for* what they need and Playwright sets it up.
 
-**Files:** `ui-tests/fixtures/index.ts`
+**Files:** `tests/ui/fixtures/index.ts`
 
 ```ts
 export const test = base.extend<Pages>({
@@ -183,11 +183,11 @@ Habits to keep while building the framework.
 
 ```sh
 # start the app
-cd newsclip/api && docker compose up -d
-cd newsclip/web && npm run serve
+cd app/api && docker compose up -d
+cd app/web && npm run serve
 
 # run the tests
-cd ui-tests
+cd tests/ui
 npx playwright test                          # Chromium (the only configured browser)
 npx playwright test --ui                     # interactive mode
 npx playwright show-report                   # open the last HTML report

@@ -3,7 +3,7 @@
 Data integrity checks for the newsclip MySQL database.
 
 ```sh
-sql/run_checks.sh        # needs the Docker stack (container newsclip-mysql)
+tests/sql/run_checks.sh        # needs the Docker stack (container newsclip-mysql)
 ```
 
 Each file in `checks/` is one `SELECT` that returns the **offending rows**. No rows means the check passes.
@@ -29,11 +29,11 @@ the `record_status` domain, timestamp order, and banned users.
 ## Things to know about this schema
 
 - **Soft delete.** Rows are never removed; `record_status` becomes `'deleted'`. Filter on `record_status = 'active'` in any new query.
-- **Children stay `active` when an article is soft-deleted** (tags, comments, favorites). That is by design: the API hides them through the parent article. `api-tests/` asserts this (`TestSoftDeleteIsHiddenByTheApi`), so it is not a SQL failure.
+- **Children stay `active` when an article is soft-deleted** (tags, comments, favorites). That is by design: the API hides them through the parent article. `tests/api/` asserts this (`TestSoftDeleteIsHiddenByTheApi`), so it is not a SQL failure.
 - **Comments are never marked deleted.** The API says 200 but the row stays `active` (BUG-007).
 - The checks run against the whole database, so they also see leftovers from earlier test runs. Reset with `docker compose down -v` for a clean slate.
 
-Credentials default to the public dev values in `newsclip/api/docker-compose.yml`. Override with `MYSQL_CONTAINER`, `MYSQL_USER`, `MYSQL_DATABASE`, `MYSQL_PASSWORD`.
+Credentials default to the public dev values in `app/api/docker-compose.yml`. Override with `MYSQL_CONTAINER`, `MYSQL_USER`, `MYSQL_DATABASE`, `MYSQL_PASSWORD`.
 
 ## Adding a check
 
