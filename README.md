@@ -1,6 +1,13 @@
-# AI-Assisted-Playwright-Automation-Framework
+# AI-Assisted Playwright Framework
 
-Test automation playwright framework project: UI (Playwright), API (pytest) and SQL checks, with CI and an Allure report.
+[![UI Tests](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/ui-test.yml/badge.svg)](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/ui-test.yml)
+[![API Tests](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/api-test.yml/badge.svg)](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/api-test.yml)
+
+End-to-end test framework for a full-stack news app: Playwright (TypeScript) UI tests, pytest API tests and SQL data checks, run on every pull request with a combined Allure report.
+
+- I designed the test plan and test cases, and decided whether each failure was a real bug or a test mistake.
+- Real defects are documented with evidence and kept in the suite as strict expected failures.
+- Built with Claude Code as a pair; I reviewed every change before commit.
 
 ## What this project covers
 - UI automation (Playwright)
