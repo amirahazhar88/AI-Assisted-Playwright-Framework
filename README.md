@@ -3,11 +3,9 @@
 [![UI Tests](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/ui-test.yml/badge.svg)](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/ui-test.yml)
 [![API Tests](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/api-test.yml/badge.svg)](https://github.com/amirahazhar88/AI-Assisted-Playwright-Framework/actions/workflows/api-test.yml)
 
-End-to-end test framework for a full-stack news app: Playwright (TypeScript) UI tests, pytest API tests and SQL data checks, run on every pull request with a combined Allure report.
+My test automation portfolio. I took an open-source news app, ran it locally in Docker, and wrote UI tests in Playwright, API tests in pytest and a few SQL checks on the data. Every pull request runs the tests in GitHub Actions and publishes an Allure report.
 
-- I designed the test plan and test cases, and decided whether each failure was a real bug or a test mistake.
-- Real defects are documented with evidence and kept in the suite as strict expected failures.
-- Built with Claude Code as a pair; I reviewed every change before commit.
+I wrote the test plan and test cases myself. Claude Code helped with a lot of the code, and I reviewed every change before it went in. When a test failed, I worked out whether it was a real bug or a mistake in the test. The real bugs are written up in [docs/bugs](docs/bugs), and their tests are marked as expected failures so I'll know when they get fixed.
 
 ## What this project covers
 - UI automation (Playwright)
