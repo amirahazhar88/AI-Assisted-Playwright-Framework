@@ -15,7 +15,36 @@ on:
 permissions:
   contents: read
 jobs:
+  lint:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+        cache: npm
+        cache-dependency-path: tests/ui/package-lock.json
+
+    - name: Install test dependencies
+      working-directory: tests/ui
+      run: npm ci
+
+    - name: Type check
+      working-directory: tests/ui
+      run: npm run typecheck
+
+    - name: Lint
+      working-directory: tests/ui
+      run: npm run lint
+
+    - name: Check formatting
+      working-directory: tests/ui
+      run: npm run format:check
+
   test:
+    needs: lint
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
