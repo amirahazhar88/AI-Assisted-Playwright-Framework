@@ -72,7 +72,9 @@ export class ApiClient {
     await this.send('POST', `/articles/${slug}/comments`, token, { comment: { body } });
   }
 
-  async getCurrentUser(token: string): Promise<{ username: string; email: string; bio: string | null }> {
+  async getCurrentUser(
+    token: string,
+  ): Promise<{ username: string; email: string; bio: string | null }> {
     const response = await this.request.get(`${API_URL}/user`, {
       headers: { Authorization: `Bearer ${token}` },
     });

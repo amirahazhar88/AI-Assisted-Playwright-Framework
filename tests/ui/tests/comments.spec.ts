@@ -2,22 +2,26 @@ import { test, expect } from '../fixtures';
 import { buildComment } from '../test-data/factory';
 
 test.describe('Comments', () => {
-  test('a signed-in user can post a comment', { tag: '@smoke' }, async ({
-    authedPage,
+  test(
+    'a signed-in user can post a comment',
+    { tag: '@smoke' },
+    async ({ authedPage: _authedPage, articlePage, authorArticle }) => {
+      const body = buildComment();
+      await articlePage.goto(authorArticle.slug);
+
+      await articlePage.commentInput.fill(body);
+      await articlePage.postCommentButton.click();
+
+      await expect(articlePage.comments).toHaveText([body]);
+      await expect(articlePage.commentInput).toHaveValue('');
+    },
+  );
+
+  test('an empty comment is rejected', async ({
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
   }) => {
-    const body = buildComment();
-    await articlePage.goto(authorArticle.slug);
-
-    await articlePage.commentInput.fill(body);
-    await articlePage.postCommentButton.click();
-
-    await expect(articlePage.comments).toHaveText([body]);
-    await expect(articlePage.commentInput).toHaveValue('');
-  });
-
-  test('an empty comment is rejected', async ({ authedPage, articlePage, authorArticle }) => {
     await articlePage.goto(authorArticle.slug);
 
     await articlePage.postCommentButton.click();
@@ -27,7 +31,7 @@ test.describe('Comments', () => {
   });
 
   test('a user can delete their own comment', async ({
-    authedPage,
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
     api,
@@ -62,7 +66,9 @@ test.describe('Comments', () => {
 
     // The list is empty while it loads, so wait for the comments request before asserting.
     await Promise.all([
-      authedPage.waitForResponse((r) => r.url().endsWith('/comments') && r.request().method() === 'GET'),
+      authedPage.waitForResponse(
+        (r) => r.url().endsWith('/comments') && r.request().method() === 'GET',
+      ),
       authedPage.reload(),
     ]);
 
@@ -70,7 +76,7 @@ test.describe('Comments', () => {
   });
 
   test("other users' comments are listed without a delete control", async ({
-    authedPage,
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
     author,
@@ -86,7 +92,6 @@ test.describe('Comments', () => {
   });
 
   test('a signed-out visitor sees a sign-in prompt instead of the comment box', async ({
-    page,
     articlePage,
     authorArticle,
   }) => {

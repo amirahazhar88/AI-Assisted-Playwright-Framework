@@ -30,7 +30,9 @@ test.describe('Markdown rendering is sanitised (XSS)', () => {
       await expect(articlePage.content.locator('script')).toHaveCount(0);
       await expect(articlePage.content.locator('[onerror]')).toHaveCount(0);
       await expect(articlePage.content.locator('a[href^="javascript:" i]')).toHaveCount(0);
-      expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
+      expect(
+        await page.evaluate(() => (window as unknown as { __xss?: number }).__xss),
+      ).toBeUndefined();
       expect(dialogs).toEqual([]);
     } finally {
       await api.deleteArticle(user.token, created.slug);

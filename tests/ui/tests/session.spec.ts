@@ -43,18 +43,17 @@ test.describe('Signed-in session (set up through the API)', () => {
     await expect(nav.userLink(user.username)).toBeVisible();
   });
 
-  test('logging out clears the session', { tag: '@smoke' }, async ({
-    authedPage,
-    settingsPage,
-    nav,
-    user,
-  }) => {
-    await settingsPage.goto();
-    await settingsPage.logout();
+  test(
+    'logging out clears the session',
+    { tag: '@smoke' },
+    async ({ authedPage, settingsPage, nav, user }) => {
+      await settingsPage.goto();
+      await settingsPage.logout();
 
-    await expect(authedPage).toHaveURL('/');
-    await expect(nav.signInLink).toBeVisible();
-    await expect(nav.userLink(user.username)).toBeHidden();
-    expect(await authedPage.evaluate(() => window.localStorage.getItem('jwtToken'))).toBeNull();
-  });
+      await expect(authedPage).toHaveURL('/');
+      await expect(nav.signInLink).toBeVisible();
+      await expect(nav.userLink(user.username)).toBeHidden();
+      expect(await authedPage.evaluate(() => window.localStorage.getItem('jwtToken'))).toBeNull();
+    },
+  );
 });

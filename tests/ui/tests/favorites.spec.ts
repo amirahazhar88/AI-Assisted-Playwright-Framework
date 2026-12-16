@@ -1,24 +1,30 @@
 import { test, expect } from '../fixtures';
 
 test.describe('Favorites', () => {
-  test('a signed-in user can favorite and unfavorite an article', { tag: '@smoke' }, async ({
-    authedPage,
+  test(
+    'a signed-in user can favorite and unfavorite an article',
+    { tag: '@smoke' },
+    async ({ authedPage: _authedPage, articlePage, authorArticle }) => {
+      await articlePage.goto(authorArticle.slug);
+      await expect(articlePage.favoriteButton).toContainText('(0)');
+
+      await articlePage.favoriteButton.click();
+      await expect(articlePage.favoriteButton).toContainText('Unfavorite Article');
+      await expect(articlePage.favoriteButton).toContainText('(1)');
+
+      await articlePage.favoriteButton.click();
+      await expect(articlePage.favoriteButton).toContainText('(0)');
+      await expect(articlePage.favoriteButton).not.toContainText('Unfavorite');
+    },
+  );
+
+  test('a favorite survives a reload', async ({
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
+    api,
+    user,
   }) => {
-    await articlePage.goto(authorArticle.slug);
-    await expect(articlePage.favoriteButton).toContainText('(0)');
-
-    await articlePage.favoriteButton.click();
-    await expect(articlePage.favoriteButton).toContainText('Unfavorite Article');
-    await expect(articlePage.favoriteButton).toContainText('(1)');
-
-    await articlePage.favoriteButton.click();
-    await expect(articlePage.favoriteButton).toContainText('(0)');
-    await expect(articlePage.favoriteButton).not.toContainText('Unfavorite');
-  });
-
-  test('a favorite survives a reload', async ({ authedPage, articlePage, authorArticle, api, user }) => {
     await api.favorite(user.token, authorArticle.slug);
 
     await articlePage.goto(authorArticle.slug);
@@ -28,7 +34,7 @@ test.describe('Favorites', () => {
   });
 
   test('a favorited article is listed under Favorited Articles on the profile', async ({
-    authedPage,
+    authedPage: _authedPage,
     profilePage,
     authorArticle,
     api,

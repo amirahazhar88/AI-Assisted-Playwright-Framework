@@ -4,7 +4,10 @@ test.describe('Route guards (signed out)', () => {
   const protectedPaths = ['/settings', '/editor', '/editor/some-article', '/?feed=following'];
 
   for (const path of protectedPaths) {
-    test(`${path} redirects a signed-out visitor to the login page`, async ({ page, loginPage }) => {
+    test(`${path} redirects a signed-out visitor to the login page`, async ({
+      page,
+      loginPage,
+    }) => {
       await page.goto(path);
 
       await expect(page).toHaveURL(/\/login/);
@@ -12,7 +15,12 @@ test.describe('Route guards (signed out)', () => {
     });
   }
 
-  test('the home page and article pages stay public', async ({ page, homePage, article, articlePage }) => {
+  test('the home page and article pages stay public', async ({
+    page,
+    homePage,
+    article,
+    articlePage,
+  }) => {
     await homePage.goto();
     await expect(homePage.globalFeedTab).toBeVisible();
 
