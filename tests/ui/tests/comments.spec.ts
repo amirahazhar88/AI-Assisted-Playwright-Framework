@@ -2,20 +2,20 @@ import { test, expect } from '../fixtures';
 import { buildComment } from '../test-data/factory';
 
 test.describe('Comments', () => {
-  test('a signed-in user can post a comment', { tag: '@smoke' }, async ({
-    authedPage,
-    articlePage,
-    authorArticle,
-  }) => {
-    const body = buildComment();
-    await articlePage.goto(authorArticle.slug);
+  test(
+    'a signed-in user can post a comment',
+    { tag: '@smoke' },
+    async ({ authedPage, articlePage, authorArticle }) => {
+      const body = buildComment();
+      await articlePage.goto(authorArticle.slug);
 
-    await articlePage.commentInput.fill(body);
-    await articlePage.postCommentButton.click();
+      await articlePage.commentInput.fill(body);
+      await articlePage.postCommentButton.click();
 
-    await expect(articlePage.comments).toHaveText([body]);
-    await expect(articlePage.commentInput).toHaveValue('');
-  });
+      await expect(articlePage.comments).toHaveText([body]);
+      await expect(articlePage.commentInput).toHaveValue('');
+    },
+  );
 
   test('an empty comment is rejected', async ({ authedPage, articlePage, authorArticle }) => {
     await articlePage.goto(authorArticle.slug);
@@ -62,7 +62,9 @@ test.describe('Comments', () => {
 
     // The list is empty while it loads, so wait for the comments request before asserting.
     await Promise.all([
-      authedPage.waitForResponse((r) => r.url().endsWith('/comments') && r.request().method() === 'GET'),
+      authedPage.waitForResponse(
+        (r) => r.url().endsWith('/comments') && r.request().method() === 'GET',
+      ),
       authedPage.reload(),
     ]);
 
