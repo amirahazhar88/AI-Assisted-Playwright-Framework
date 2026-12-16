@@ -4,7 +4,7 @@ test.describe('Favorites', () => {
   test(
     'a signed-in user can favorite and unfavorite an article',
     { tag: '@smoke' },
-    async ({ authedPage, articlePage, authorArticle }) => {
+    async ({ authedPage: _authedPage, articlePage, authorArticle }) => {
       await articlePage.goto(authorArticle.slug);
       await expect(articlePage.favoriteButton).toContainText('(0)');
 
@@ -19,7 +19,7 @@ test.describe('Favorites', () => {
   );
 
   test('a favorite survives a reload', async ({
-    authedPage,
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
     api,
@@ -34,7 +34,7 @@ test.describe('Favorites', () => {
   });
 
   test('a favorited article is listed under Favorited Articles on the profile', async ({
-    authedPage,
+    authedPage: _authedPage,
     profilePage,
     authorArticle,
     api,

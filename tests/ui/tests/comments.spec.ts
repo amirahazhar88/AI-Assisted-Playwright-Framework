@@ -5,7 +5,7 @@ test.describe('Comments', () => {
   test(
     'a signed-in user can post a comment',
     { tag: '@smoke' },
-    async ({ authedPage, articlePage, authorArticle }) => {
+    async ({ authedPage: _authedPage, articlePage, authorArticle }) => {
       const body = buildComment();
       await articlePage.goto(authorArticle.slug);
 
@@ -17,7 +17,11 @@ test.describe('Comments', () => {
     },
   );
 
-  test('an empty comment is rejected', async ({ authedPage, articlePage, authorArticle }) => {
+  test('an empty comment is rejected', async ({
+    authedPage: _authedPage,
+    articlePage,
+    authorArticle,
+  }) => {
     await articlePage.goto(authorArticle.slug);
 
     await articlePage.postCommentButton.click();
@@ -27,7 +31,7 @@ test.describe('Comments', () => {
   });
 
   test('a user can delete their own comment', async ({
-    authedPage,
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
     api,
@@ -72,7 +76,7 @@ test.describe('Comments', () => {
   });
 
   test("other users' comments are listed without a delete control", async ({
-    authedPage,
+    authedPage: _authedPage,
     articlePage,
     authorArticle,
     author,
@@ -88,7 +92,6 @@ test.describe('Comments', () => {
   });
 
   test('a signed-out visitor sees a sign-in prompt instead of the comment box', async ({
-    page,
     articlePage,
     authorArticle,
   }) => {

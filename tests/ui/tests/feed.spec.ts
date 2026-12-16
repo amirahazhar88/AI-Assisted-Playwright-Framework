@@ -50,6 +50,8 @@ test.describe('Feeds', () => {
     const created = await createArticles(api, user.token, tag, 11);
     try {
       await homePage.gotoTag(tag);
+      // False positive: homePage is our page object, and pageButton() already returns a Locator.
+      // eslint-disable-next-line playwright/prefer-locator
       await homePage.pageButton(2).click();
 
       await expect(homePage.previewTitles).toHaveCount(1);

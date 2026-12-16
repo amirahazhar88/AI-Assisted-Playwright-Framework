@@ -79,7 +79,6 @@ test.describe('Article management (through the UI)', () => {
   );
 
   test('a visitor who is not the author cannot see edit or delete', async ({
-    page,
     articlePage,
     article,
   }) => {
